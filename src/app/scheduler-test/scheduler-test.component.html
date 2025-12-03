@@ -1,0 +1,65 @@
+<!-- POPUP -->
+<kendo-dialog *ngIf="dialogOpen" (close)="closeDialog()" [minWidth]="250" [width]="450">
+  <kendo-dialog-titlebar>
+    Yeni Etkinlik Ekle
+  </kendo-dialog-titlebar>
+
+  <div class="popup-form">
+    <div>
+      <label style="display: block; margin-bottom: 4px; font-weight: 500;">Başlık</label>
+      <input kendoTextBox [(ngModel)]="form.title" style="width: 100%;" placeholder="Etkinlik başlığı" />
+    </div>
+
+    <div class="col-xs-12 col-sm-6 example-col">
+      <kendo-label text="Danışman">
+        <br />
+        <kendo-multicolumncombobox [data]="gridData" textField="name" valueField="id" placeholder="Danışman seçiniz"
+          [(ngModel)]="form.employeeId">
+
+          <kendo-combobox-column field="name" title="İsim" [width]="200"></kendo-combobox-column>
+          <kendo-combobox-column field="title" title="Görev" [width]="200"></kendo-combobox-column>
+          <kendo-combobox-column field="phone" title="Telefon" [width]="200"></kendo-combobox-column>
+        </kendo-multicolumncombobox>
+      </kendo-label>
+    </div>
+
+    <div>
+      <label style="display: block; margin-bottom: 4px; font-weight: 500;">Başlangıç</label>
+      <kendo-datetimepicker [(ngModel)]="form.start" [format]="'dd/MM/yyyy HH:mm'" style="width: 100%;">
+      </kendo-datetimepicker>
+    </div>
+
+    <div>
+      <label style="display: block; margin-bottom: 4px; font-weight: 500;">Bitiş</label>
+      <kendo-datetimepicker [(ngModel)]="form.end" [format]="'dd/MM/yyyy HH:mm'" style="width: 100%;">
+      </kendo-datetimepicker>
+    </div>
+  </div>
+  <br />
+  <kendo-checkbox [(ngModel)]="form.isAllDay" [checkedState]="form.isAllDay">
+  </kendo-checkbox>
+  <kendo-label class="k-checkbox-label" text="Tüm Gün"></kendo-label>
+
+  <kendo-dialog-actions>
+    <button kendoButton (click)="closeDialog()">İptal</button>
+    <button kendoButton themeColor="primary" (click)="saveEvent()">Kaydet</button>
+  </kendo-dialog-actions>
+</kendo-dialog>
+
+<div class="container">
+  <div style="display: flex; justify-content: flex-end; margin-bottom: 16px;">
+    <button kendoButton themeColor="primary" (click)="openDialog()">
+      Yeni Etkinlik
+    </button>
+  </div>
+
+  <!-- KENDO SCHEDULER -->
+  <kendo-scheduler [kendoSchedulerBinding]="events" [selectedDate]="selectedDate" [resources]="resources"
+    [group]="group" [editable]="editable" scrollTime="08:00" style="height: auto" (dragEnd)="onEventDrag($event)"
+    (resizeEnd)="onEventResize($event)">
+
+    <kendo-scheduler-day-view startTime="08:00"></kendo-scheduler-day-view>
+    <kendo-scheduler-week-view></kendo-scheduler-week-view>
+    <kendo-scheduler-month-view></kendo-scheduler-month-view>
+  </kendo-scheduler>
+</div>

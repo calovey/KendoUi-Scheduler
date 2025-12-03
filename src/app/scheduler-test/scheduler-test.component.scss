@@ -1,0 +1,205 @@
+// ===== SCHEDULER RENDER FIX =====
+:host {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.container {
+  padding: 16px;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+}
+
+// Scheduler'ın ilk render sorununu düzelt
+kendo-scheduler {
+  display: block !important;
+  width: 100% !important;
+  height: 600px !important;
+  
+  .k-scheduler {
+    width: 100% !important;
+    height: 100% !important;
+  }
+  
+  .k-scheduler-content {
+    overflow-x: auto !important;
+    overflow-y: auto !important;
+  }
+}
+
+// Scheduler üst sol köşe boşluk ayarı
+.k-scheduler-times
+  > table.k-scheduler-table
+  > tbody
+  > tr:first-child
+  > th.k-scheduler-cell.k-heading-cell:empty {
+  height: 72px;
+}
+
+// ===== Z-INDEX FIX FOR DIALOG & DATEPICKER =====
+
+// Dialog'un z-index'i
+::ng-deep .k-dialog-wrapper {
+  z-index: 10002 !important;
+}
+
+// DateTimePicker popup'larının z-index'i - dialog'un üstünde olmalı
+::ng-deep .k-animation-container,
+::ng-deep .k-popup {
+  z-index: 10004 !important;
+}
+
+::ng-deep .k-calendar-container {
+  z-index: 10004 !important;
+}
+
+// Body'ye dialog açıkken eklenen class
+::ng-deep body.dialog-open {
+  .k-animation-container,
+  .k-popup,
+  .k-calendar-container {
+    z-index: 10004 !important;
+  }
+}
+
+// ===== DIALOG STYLES =====
+.custom-dialog {
+  ::ng-deep .k-dialog-content {
+    padding: 20px;
+    overflow: visible !important;
+  }
+}
+
+// ===== FORM STYLES =====
+.popup-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    label {
+      font-weight: 600;
+      font-size: 14px;
+      color: #333;
+      margin: 0;
+    }
+
+    input,
+    kendo-datetimepicker {
+      width: 100%;
+    }
+  }
+}
+
+// ===== TIME SLOT HIGHLIGHTING =====
+.k-scheduler .peak-hours {
+  background-color: rgba(255, 193, 7, 0.08);
+  border-right: 2px solid rgba(255, 193, 7, 0.3);
+}
+
+.k-scheduler .early-hours {
+  background-color: rgba(33, 150, 243, 0.05);
+  border-right: 1px solid rgba(33, 150, 243, 0.2);
+}
+
+.k-scheduler .late-hours {
+  background-color: rgba(156, 39, 176, 0.05);
+  border-right: 1px solid rgba(156, 39, 176, 0.2);
+}
+
+.k-scheduler .lunch-time {
+  background-color: rgba(158, 158, 158, 0.03);
+  border-bottom: 1px dashed rgba(158, 158, 158, 0.4);
+}
+
+// ===== GROUP HEADER STYLES =====
+.group-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  height: 68px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.9),
+    rgba(248, 250, 252, 0.9)
+  );
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-top: 3px solid transparent;
+  margin: 2px;
+  transition: all 0.2s ease;
+  overflow: hidden;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    border-top-color: currentColor;
+  }
+
+  .avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+  }
+
+  .employee-name {
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.3px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+// ===== RESPONSIVE DESIGN =====
+@media (max-width: 768px) {
+  .group-header {
+    gap: 6px;
+    padding: 6px 8px;
+    margin: 1px;
+
+    .avatar {
+      width: 24px;
+      height: 24px;
+    }
+
+    .employee-name {
+      font-size: 12px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .group-header {
+    gap: 4px;
+    padding: 4px 6px;
+
+    .avatar {
+      width: 20px;
+      height: 20px;
+    }
+
+    .employee-name {
+      font-size: 11px;
+    }
+  }
+}

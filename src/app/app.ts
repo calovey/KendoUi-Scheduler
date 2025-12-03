@@ -1,9 +1,11 @@
 import { Component, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { KENDO_SCHEDULER } from '@progress/kendo-angular-scheduler';
+import { SchedulerComponent } from './scheduler/scheduler.component';
+import { SchedulerTestComponent } from "./scheduler-test/scheduler-test.component";
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [KENDO_SCHEDULER, SchedulerTestComponent],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

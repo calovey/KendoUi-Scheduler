@@ -1,1 +1,9 @@
-/* You can add global styles to this file, and also import other style files */
+*{
+  font-family: 'Proxima-Nova', sans-serif;
+}
+
+/* .k-scheduler .k-event {
+  background-color: #ff6fec !important;
+  border-color: #ff6fec !important;
+  color: #fff !important;
+} */
